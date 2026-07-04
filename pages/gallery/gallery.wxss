@@ -3,6 +3,21 @@
   padding-bottom: 40rpx;
 }
 
+/* 问寻横幅 */
+.inquiry-banner {
+  background: linear-gradient(135deg, #fdf2e9, #fef9e7);
+  padding: 20rpx 28rpx;
+  margin-bottom: 20rpx;
+  border-radius: 12rpx;
+  border: 1rpx solid rgba(230, 126, 34, 0.15);
+}
+
+.inquiry-banner-text {
+  font-size: 26rpx;
+  color: #e67e22;
+  font-weight: 500;
+}
+
 /* 统计栏 */
 .stats-bar {
   display: flex;
@@ -42,6 +57,17 @@
   color: #fff;
   font-size: 24rpx;
   padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.photo-distance {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  background: rgba(230, 126, 34, 0.85);
+  color: #fff;
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
   border-radius: 20rpx;
 }
 
@@ -129,4 +155,17 @@
 
 .action-delete {
   color: #e74c3c;
+}
+
+/* 空状态问寻 */
+.empty-clear-btn {
+  margin-top: 24rpx;
+  padding: 16rpx 36rpx;
+  background: #4A90D9;
+  border-radius: 30rpx;
+}
+
+.empty-clear-btn text {
+  font-size: 26rpx;
+  color: #fff;
 }

@@ -3,7 +3,10 @@ const app = getApp()
 
 Page({
   data: {
-    photos: []
+    photos: [],
+    inquiryMode: false,
+    inquiryRadius: 0,
+    inquiryCount: 0
   },
 
   onShow() {
@@ -19,11 +22,29 @@ Page({
     }
   },
 
-  // 加载照片列表（从云数据库获取所有用户的照片）
+  // 加载照片列表（问寻模式下仅显示范围内的图片）
   async loadPhotos() {
     wx.showLoading({ title: '加载中...' })
-    const photos = await app.getPhotos()
+    let photos = await app.getPhotos()
     wx.hideLoading()
+
+    // 问寻模式过滤
+    let inquiryMode = false
+    let inquiryRadius = 0
+    if (app._inquiryState && app._inquiryState.active) {
+      const inquiryIds = new Set(app._inquiryState.photoIds)
+      photos = photos.filter(p => inquiryIds.has(p._id))
+      // 附加距离信息
+      const state = app._inquiryState
+      photos.forEach(p => {
+        if (state.centerLat !== undefined && p.location && p.location.latitude) {
+          p._distance = app.getDistance(state.centerLat, state.centerLng, p.location.latitude, p.location.longitude).toFixed(2)
+        }
+      })
+      photos.sort((a, b) => parseFloat(a._distance) - parseFloat(b._distance))
+      inquiryMode = true
+      inquiryRadius = app._inquiryState.radiusKm
+    }
 
     // 格式化时间显示
     photos.forEach(p => {
@@ -36,7 +57,19 @@ Page({
       }
     })
 
-    this.setData({ photos })
+    this.setData({
+      photos,
+      inquiryMode,
+      inquiryRadius,
+      inquiryCount: photos.length
+    })
+  },
+
+  // 清除问询
+  clearInquiry() {
+    app.clearInquiryState()
+    this.loadPhotos()
+    wx.showToast({ title: '已清除问询', icon: 'none' })
   },
 
   // 预览照片
@@ -44,7 +77,6 @@ Page({
     const id = e.currentTarget.dataset.id
     const photo = this.data.photos.find(p => p._id === id)
     if (photo) {
-      // 标记为已浏览，地图上的 new 角标随之消失
       app.markPhotoAsSeen(id)
       wx.previewImage({
         current: photo.paths[0],

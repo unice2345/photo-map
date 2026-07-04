@@ -199,6 +199,49 @@ App({
     }
   },
 
+  // ---------- 位置问寻 ----------
+
+  // 计算两坐标距离（Haversine公式，返回公里数）
+  getDistance(lat1, lon1, lat2, lon2) {
+    const R = 6371
+    const dLat = (lat2 - lat1) * Math.PI / 180
+    const dLon = (lon2 - lon1) * Math.PI / 180
+    const a = Math.sin(dLat / 2) ** 2 +
+      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+      Math.sin(dLon / 2) ** 2
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
+  },
+
+  // 按位置范围查询照片，结果存入全局状态供图库/地图共享
+  async queryPhotosByLocation(centerLat, centerLng, radiusKm) {
+    const allPhotos = await this.getPhotos()
+    const results = allPhotos.filter(p => {
+      if (!p.location || !p.location.latitude) return false
+      const dist = this.getDistance(centerLat, centerLng, p.location.latitude, p.location.longitude)
+      return dist <= radiusKm
+    })
+    results.sort((a, b) => {
+      const da = this.getDistance(centerLat, centerLng, a.location.latitude, a.location.longitude)
+      const db = this.getDistance(centerLat, centerLng, b.location.latitude, b.location.longitude)
+      return da - db
+    })
+    results.forEach(p => {
+      p._distance = this.getDistance(centerLat, centerLng, p.location.latitude, p.location.longitude).toFixed(2)
+    })
+
+    this._inquiryState = {
+      active: true,
+      centerLat, centerLng, radiusKm,
+      photoIds: results.map(p => p._id)
+    }
+    return results
+  },
+
+  // 清除问询状态
+  clearInquiryState() {
+    this._inquiryState = null
+  },
+
   // 添加照片到云数据库
   async addPhoto(photo) {
     try {

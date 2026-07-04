@@ -1,5 +1,10 @@
 <!-- 图库页面 -->
 <view class="container gallery-page">
+  <!-- 问寻横幅 -->
+  <view class="inquiry-banner" wx:if="{{inquiryMode}}" bindtap="clearInquiry">
+    <text class="inquiry-banner-text">🔍 正在查看 {{inquiryRadius}}km 范围内的 {{inquiryCount}} 张图片 · 点击清除问询</text>
+  </view>
+
   <!-- 统计信息 -->
   <view class="stats-bar" wx:if="{{photos.length > 0}}">
     <text class="stats-text">共 {{photos.length}} 张图片</text>
@@ -20,6 +25,9 @@
         />
         <view class="photo-count" wx:if="{{item.paths.length > 1}}">
           +{{item.paths.length - 1}}
+        </view>
+        <view class="photo-distance" wx:if="{{item._distance}}">
+          {{item._distance}}km
         </view>
       </view>
 
@@ -54,7 +62,16 @@
 
   <!-- 空状态 -->
   <view class="empty-state" wx:if="{{photos.length === 0}}">
-    <text class="empty-icon">📷</text>
-    <text class="empty-text">还没有图片，去上传一张吧</text>
+    <view wx:if="{{inquiryMode}}">
+      <text class="empty-icon">🔍</text>
+      <text class="empty-text">该范围内暂无图片</text>
+      <view class="empty-clear-btn" bindtap="clearInquiry">
+        <text>清除问询，查看全部</text>
+      </view>
+    </view>
+    <view wx:else>
+      <text class="empty-icon">📷</text>
+      <text class="empty-text">还没有图片，去上传一张吧</text>
+    </view>
   </view>
 </view>
