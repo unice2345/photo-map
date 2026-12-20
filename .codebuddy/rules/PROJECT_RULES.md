@@ -4,11 +4,12 @@
 
 ## 开始修改前
 
-1. 阅读 `docs/PROJECT_CONTEXT.md`，确认项目结构、数据流和全局状态。
-2. 阅读 `docs/DECISIONS.md`，避免推翻已有设计决策。
-3. 执行 `git status`，确认当前工作区状态。
-4. 如果用户没有明确要求提交，不要执行 `git commit` 或 `git push`。
-5. 如果用户已有未提交改动，只修改与当前任务相关的文件，不要覆盖无关改动。
+1. 先阅读 `AGENTS.md`，确认项目入口、验证命令和关键约束。
+2. 阅读 `docs/PROJECT_CONTEXT.md`，确认项目结构、数据流和全局状态。
+3. 阅读 `docs/DECISIONS.md`，避免推翻已有设计决策。
+4. 执行 `git status`，确认当前工作区状态。
+5. 如果用户没有明确要求提交，不要执行 `git commit` 或 `git push`。
+6. 如果用户已有未提交改动，只修改与当前任务相关的文件，不要覆盖无关改动。
 
 ## 代码边界
 
@@ -20,6 +21,7 @@
   - `isNewPhoto()`
   - `markPhotoAsSeen()`
   - `clearNewPhotoFlags()`
+- 不依赖 `wx` API 的位置计算、过滤和排序逻辑放在 `utils/`，并由 `tests/` 覆盖。
 - 涉及位置问寻时，必须同时检查：
   - `app.js`
   - `pages/map/map.js`
@@ -41,18 +43,20 @@
 
 - 不要提交 `config/env.js`。
 - 不要提交 `project.private.config.json`。
+- 不要提交 `reference/` 中的本地参考资料。
 - 不要把云环境 ID、个人路径、账号信息写入文档或代码注释。
 - 不要删除 `.codebuddy` 目录；其中可能包含项目相关数据。
 - 需要提交 `.codebuddy/rules/` 中的规则文件时，确认 `.gitignore` 已允许该目录。
 
 ## 修改后
 
-1. 检查改动是否引入 lint 错误。
-2. 按 `docs/VERIFY_CHECKLIST.md` 执行相关验证。
-3. 将用户可见的功能变化写入 `docs/CHANGELOG.md`。
-4. 如果改变或推翻设计决策，追加到 `docs/DECISIONS.md`。
-5. 如果修改影响架构或数据流，更新 `docs/PROJECT_CONTEXT.md`。
-6. 总结改动范围、验证结果和未验证项。
+1. 运行 `npm run check`，确认 JSON、JavaScript 语法和单元测试全部通过。
+2. 如果检查失败，修复代码；不要删除断言、修改测试或功能描述来伪造通过。
+3. 按 `docs/VERIFY_CHECKLIST.md` 执行相关手动验证。
+4. 将用户可见的功能变化写入 `docs/CHANGELOG.md`。
+5. 如果改变或推翻设计决策，追加到 `docs/DECISIONS.md`。
+6. 如果修改影响架构或数据流，更新 `docs/PROJECT_CONTEXT.md`。
+7. 总结改动范围、验证结果和未验证项。
 
 ## 提交规范
 

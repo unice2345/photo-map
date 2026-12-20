@@ -18,10 +18,12 @@
 
 ## 验证
 
+- [ ] `npm run check` 已通过
 - [ ] 微信开发者工具编译通过
-- [ ] docs/VERIFY_CHECKLIST.md 中相关项已验证
-- [ ] 未提交 config/env.js
-- [ ] 未提交 project.private.config.json
+- [ ] `docs/VERIFY_CHECKLIST.md` 中相关项已验证
+- [ ] 未修改测试来伪造通过
+- [ ] 未提交 `config/env.js`
+- [ ] 未提交 `project.private.config.json`
 
 ## 备注
 

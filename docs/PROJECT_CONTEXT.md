@@ -19,15 +19,19 @@
 
 | 路径 | 职责 |
 | --- | --- |
+| `AGENTS.md` | AI 与开发者的短入口，索引必读文档、验证命令和关键约束 |
 | `app.js` | 云环境初始化、照片 CRUD、图片上传、实时监听、新照片状态、位置问寻状态 |
 | `config/env.js` | 云环境 ID，本地文件，不提交 Git |
 | `cloudfunctions/getOpenId/index.js` | 返回当前用户 openid |
 | `pages/upload` | 选择图片、选择位置、填写描述、调用 `app.savePhotos` |
 | `pages/gallery` | 照片列表、问寻过滤、距离展示、预览、删除、跳转地图 |
 | `pages/map` | 地图 marker、照片详情面板、问寻面板、结果列表 |
+| `utils/geo.js` | 距离计算、范围过滤、距离排序等纯逻辑 |
+| `tests/geo.test.js` | 位置纯逻辑单元测试 |
+| `scripts/check.js` | JSON 格式与 JavaScript 语法检查 |
 | `docs` | harness 文档 |
 | `.codebuddy/rules` | AI 协作规则 |
-| `.github` | GitHub 协作模板 |
+| `.github` | GitHub 协作模板与 CI |
 
 ## 数据模型
 
@@ -147,6 +151,36 @@ app.initPhotoWatcher
 
 默认半径为 `1km`。
 
+## 纯逻辑与自动验证
+
+`utils/geo.js` 不依赖 `wx` API，负责：
+
+- `getDistance()`：Haversine 距离计算
+- `hasValidLocation()`：照片位置有效性判断
+- `filterPhotosByLocation()`：范围过滤
+- `sortPhotosByDistance()`：按距离排序
+- `attachDistance()`：附加展示用距离字段
+
+`app.js` 保留原有业务方法签名，内部委托给 `utils/geo.js`，因此页面调用方式不变。
+
+自动验证入口：
+
+```powershell
+npm run check
+```
+
+执行顺序：
+
+```text
+scripts/check.js
+  -> 检查项目 JSON 格式
+  -> 检查项目 JavaScript 语法
+node --test tests/
+  -> 执行位置纯逻辑单元测试
+```
+
+自动检查不替代微信开发者工具中的地图、授权、云数据库和页面交互验证。
+
 ## 关键实现约束
 
 ### 地图选点
@@ -177,6 +211,7 @@ app.initPhotoWatcher
 
 | 修改类型 | 必须检查 |
 | --- | --- |
+| 位置计算 | `utils/geo.js`、`tests/geo.test.js`、`app.js` |
 | 位置问寻 | `app.js`、`pages/map`、`pages/gallery` |
 | 新照片通知 | `app.js`、`pages/map`、`pages/gallery` |
 | 地图 marker | `pages/map/map.js`、`pages/map/map.wxml` |
@@ -187,10 +222,12 @@ app.initPhotoWatcher
 ## 常用命令
 
 ```powershell
+npm run check
+npm test
 git status
 git add .
 git commit -m "feat: 功能说明"
 git push origin master
 ```
 
-验证方式见 `docs/VERIFY_CHECKLIST.md`。
+自动检查和手动验证方式见 `docs/VERIFY_CHECKLIST.md`。

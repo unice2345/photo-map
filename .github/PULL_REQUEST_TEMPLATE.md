@@ -20,8 +20,10 @@
 
 ## 验证清单
 
+- [ ] `npm run check` 已通过
 - [ ] 微信开发者工具编译通过
 - [ ] 已按 `docs/VERIFY_CHECKLIST.md` 验证相关流程
+- [ ] 未修改测试来伪造通过
 - [ ] 未提交本地配置文件
 - [ ] 已更新 `docs/CHANGELOG.md`
 - [ ] 如有设计变化，已更新 `docs/DECISIONS.md`

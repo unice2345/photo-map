@@ -1,4 +1,5 @@
 const envConfig = require('./config/env')
+const geo = require('./utils/geo')
 
 App({
   onLaunch() {
@@ -203,31 +204,15 @@ App({
 
   // 计算两坐标距离（Haversine公式，返回公里数）
   getDistance(lat1, lon1, lat2, lon2) {
-    const R = 6371
-    const dLat = (lat2 - lat1) * Math.PI / 180
-    const dLon = (lon2 - lon1) * Math.PI / 180
-    const a = Math.sin(dLat / 2) ** 2 +
-      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-      Math.sin(dLon / 2) ** 2
-    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
+    return geo.getDistance(lat1, lon1, lat2, lon2)
   },
 
   // 按位置范围查询照片，结果存入全局状态供图库/地图共享
   async queryPhotosByLocation(centerLat, centerLng, radiusKm) {
     const allPhotos = await this.getPhotos()
-    const results = allPhotos.filter(p => {
-      if (!p.location || !p.location.latitude) return false
-      const dist = this.getDistance(centerLat, centerLng, p.location.latitude, p.location.longitude)
-      return dist <= radiusKm
-    })
-    results.sort((a, b) => {
-      const da = this.getDistance(centerLat, centerLng, a.location.latitude, a.location.longitude)
-      const db = this.getDistance(centerLat, centerLng, b.location.latitude, b.location.longitude)
-      return da - db
-    })
-    results.forEach(p => {
-      p._distance = this.getDistance(centerLat, centerLng, p.location.latitude, p.location.longitude).toFixed(2)
-    })
+    const filteredPhotos = geo.filterPhotosByLocation(allPhotos, centerLat, centerLng, radiusKm)
+    const sortedPhotos = geo.sortPhotosByDistance(filteredPhotos, centerLat, centerLng)
+    const results = geo.attachDistance(sortedPhotos, centerLat, centerLng)
 
     this._inquiryState = {
       active: true,

@@ -8,3 +8,6 @@ node_modules/
 
 project.private.config.json
 config/env.js
+
+# 本地参考资料，不提交到 GitHub
+reference/

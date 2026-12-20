@@ -11,6 +11,11 @@
 - 图库问寻横幅、距离 badge 和一键清除入口
 - 地图底部半屏问寻面板、范围选择、结果列表
 - 项目 harness 文档：项目上下文、设计决策、验证清单、变更记录
+- `AGENTS.md` 项目入口和必读文档索引
+- `package.json` 与 `npm run check` 统一验证命令
+- `utils/geo.js` 位置纯逻辑及 `tests/geo.test.js` 单元测试
+- `scripts/check.js` JSON 与 JavaScript 语法检查
+- GitHub Actions 自动检查
 - GitHub Issue 与 PR 模板
 - CodeBuddy 协作规则
 
@@ -20,6 +25,7 @@
 - 问寻中心不再显示为地图 marker，仅在面板中展示位置信息
 - 重新选择查询位置时，旧的问寻结果会被重置
 - 新照片标记不再因页面切换而清除，只在用户浏览照片后清除
+- `app.js` 的距离与问寻计算改为委托给 `utils/geo.js`，页面调用方式保持不变
 
 ### Fixed
 
