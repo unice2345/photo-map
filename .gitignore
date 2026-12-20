@@ -1,6 +1,10 @@
 node_modules/
 .DS_Store
 *.log
-.codebuddy/
+
+# .codebuddy 仅跟踪协作规则，本地数据继续忽略
+.codebuddy/*
+!.codebuddy/rules/
+
 project.private.config.json
 config/env.js
