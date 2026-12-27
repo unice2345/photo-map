@@ -20,9 +20,14 @@ npm run check
 
 该命令依次检查：
 
+- Harness 必备文件是否存在
+- `config/env.js`、`project.private.config.json` 是否被 Git 跟踪
+- Git 候选提交文件中是否包含疑似密钥
 - JSON 格式
 - JavaScript 语法
 - `tests/` 中的单元测试
+
+任何一项失败都必须修复后重新运行；不得通过删除测试、修改功能描述或提交敏感文件来伪造通过。
 
 自动检查通过后，再按 `docs/VERIFY_CHECKLIST.md` 完成相关微信开发者工具冒烟验证。
 

@@ -28,7 +28,8 @@
 | `pages/map` | 地图 marker、照片详情面板、问寻面板、结果列表 |
 | `utils/geo.js` | 距离计算、范围过滤、距离排序等纯逻辑 |
 | `tests/geo.test.js` | 位置纯逻辑单元测试 |
-| `scripts/check.js` | JSON 格式与 JavaScript 语法检查 |
+| `scripts/check.js` | 必备文件、敏感文件跟踪、疑似密钥、JSON 与 JavaScript 语法检查 |
+| `tests/check.test.js` | 检查脚本成功与失败路径测试 |
 | `docs` | harness 文档 |
 | `.codebuddy/rules` | AI 协作规则 |
 | `.github` | GitHub 协作模板与 CI |
@@ -173,11 +174,18 @@ npm run check
 
 ```text
 scripts/check.js
+  -> 检查 Harness 必备文件
+  -> 检查敏感文件是否被 Git 跟踪
+  -> 扫描 Git 候选提交文件中的疑似密钥
   -> 检查项目 JSON 格式
   -> 检查项目 JavaScript 语法
 node --test tests/
-  -> 执行位置纯逻辑单元测试
+  -> 执行位置纯逻辑和检查脚本单元测试
 ```
+
+疑似密钥扫描范围是 Git 已跟踪文件，以及未跟踪但未被 `.gitignore` 忽略的文件。被忽略的本地文件不参与内容扫描，但 `config/env.js` 和 `project.private.config.json` 一旦被 Git 跟踪就会直接失败。
+
+扫描日志只输出文件路径、行号和规则名称，不输出匹配到的敏感值原文。
 
 自动检查不替代微信开发者工具中的地图、授权、云数据库和页面交互验证。
 
@@ -211,6 +219,7 @@ node --test tests/
 
 | 修改类型 | 必须检查 |
 | --- | --- |
+| 检查脚本 | `scripts/check.js`、`tests/check.test.js`、`AGENTS.md`、相关 `docs/` |
 | 位置计算 | `utils/geo.js`、`tests/geo.test.js`、`app.js` |
 | 位置问寻 | `app.js`、`pages/map`、`pages/gallery` |
 | 新照片通知 | `app.js`、`pages/map`、`pages/gallery` |

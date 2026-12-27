@@ -93,3 +93,14 @@
 - 背景：项目缺少一条能够明确输出 pass/fail 的本地验证命令。
 - 决策：使用 `npm run check` 依次执行 JSON 格式检查、JavaScript 语法检查和 Node 单元测试，不引入 ESLint 等第三方依赖。
 - 原因：检查速度快、结果确定、失败信息可行动，并可在 GitHub Actions 中复用。
+
+## ADR-012：检查脚本强制必备文档与敏感信息扫描
+
+- 日期：2026-12-27
+- 状态：已采用
+- 背景：统一检查命令原先只验证 JSON、JavaScript 语法和单元测试，无法发现 Harness 必备文档缺失，也无法阻止明显敏感信息进入仓库。
+- 决策：`scripts/check.js` 必须检查 `AGENTS.md`、`docs/PROJECT_CONTEXT.md`、`docs/DECISIONS.md` 和 `docs/VERIFY_CHECKLIST.md`；`config/env.js`、`project.private.config.json` 被 Git 跟踪时直接失败；Git 候选提交文件命中疑似密钥规则时失败。
+- 扫描范围：扫描 Git 已跟踪文件，以及未跟踪但未被 `.gitignore` 忽略的文件。被忽略的本地文件不参与内容扫描。
+- 输出边界：错误输出只包含文件路径、行号和规则名称，不包含匹配到的敏感值原文。
+- 原因：在不引入第三方依赖的前提下，补充确定性、快速的敏感信息 Sensor，同时避免本地被忽略配置文件造成误报。
+- 局限：模式扫描只能发现明显疑似密钥，不能替代人工安全审查、依赖审计或运行时密钥管理。
