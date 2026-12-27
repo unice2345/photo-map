@@ -227,7 +227,7 @@ npm test
 git status
 git add .
 git commit -m "feat: 功能说明"
-git push origin master
+git push origin main
 ```
 
 自动检查和手动验证方式见 `docs/VERIFY_CHECKLIST.md`。
