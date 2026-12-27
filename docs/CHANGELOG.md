@@ -18,6 +18,11 @@
 - GitHub Actions 自动检查
 - GitHub Issue 与 PR 模板
 - CodeBuddy 协作规则
+- `scripts/check.js` 必备文件检查
+- `scripts/check.js` 敏感文件 Git 跟踪检查
+- `scripts/check.js` 疑似密钥扫描，错误输出隐藏敏感值原文
+- `tests/check.test.js` 检查脚本成功与失败路径测试
+- PR 模板「决策披露」章节
 
 ### Changed
 

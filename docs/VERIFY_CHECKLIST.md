@@ -5,6 +5,10 @@
 ## 自动检查
 
 - [ ] 已运行 `npm run check`
+- [ ] `AGENTS.md` 和 `docs/` 中的必备文件存在
+- [ ] `config/env.js`、`project.private.config.json` 未被 Git 跟踪
+- [ ] Git 候选提交文件未命中疑似密钥规则
+- [ ] 检查输出未泄露敏感值原文
 - [ ] JSON 格式检查通过
 - [ ] JavaScript 语法检查通过
 - [ ] `tests/` 单元测试全部通过
