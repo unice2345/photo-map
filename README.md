@@ -64,7 +64,7 @@ npm test                  # 仅运行单元测试
 git status
 git add .
 git commit -m "feat: 功能说明"
-git push origin master
+git push origin main
 ```
 
 ## 配置与安全
